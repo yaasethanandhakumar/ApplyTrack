@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ApplyTrack | Login</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'applications/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f3f6fc;
+            color: #172033;
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 16px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            background: #ffffff;
+            border: 1px solid #e7ebf2;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(31, 48, 78, 0.09);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .brand-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 14px;
+            background: #eaf1ff;
+            color: #356fe0;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 27px;
+            letter-spacing: -0.8px;
+        }
+
+        .brand p {
+            margin: 9px 0 0;
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .auth-form p {
+            margin: 0 0 21px;
+        }
+
+        .auth-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 650;
+            color: #344054;
+        }
+
+        .auth-form input {
+            width: 100%;
+            height: 48px;
+            padding: 0 13px;
+            border: 1px solid #d9e0eb;
+            border-radius: 9px;
+            background: #ffffff;
+            color: #172033;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .auth-form input:focus {
+            border-color: #477ee8;
+            box-shadow: 0 0 0 3px rgba(71, 126, 232, 0.13);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #4775ca;
+            font-size: 12px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .toggle-password:hover {
+            color: #244fa6;
+        }
+
+        .form-error {
+            margin-bottom: 22px;
+            padding: 13px 15px;
+            border: 1px solid #f0aaaa;
+            border-left: 4px solid #dc3545;
+            border-radius: 8px;
+            background: #fff0f0;
+            color: #a51d2d;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .auth-button {
+            width: 100%;
+            height: 49px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 9px;
+            background: #356fe0;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .auth-button:hover {
+            background: #285bc0;
+            transform: translateY(-1px);
+        }
+
+        .auth-footer {
+            margin-top: 26px;
+            padding-top: 21px;
+            border-top: 1px solid #edf0f5;
+            text-align: center;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .auth-footer a {
+            color: #356fe0;
+            text-decoration: none;
+            font-weight: 650;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 28px 21px;
+            }
+
+            .brand h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <h1>Welcome back</h1>
+            <p>Sign in to manage and track your job applications.</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="form-error">
+                    Incorrect username or password.
+                    Please check your details and try again.
+                </div>
+            {% endif %}
+
+            <p>
+                <label for="id_username">Username</label>
+                {{ form.username }}
+            </p>
+
+            <p>
+                <label for="id_password">Password</label>
+
+                <div class="password-wrap">
+                    {{ form.password }}
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword">
+                        Show
+                    </button>
+                </div>
+            </p>
+
+            <input
+                type="hidden"
+                name="next"
+                value="{{ next }}">
+
+            <button type="submit" class="auth-button">
+                Sign In
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create an account</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const passwordInput = document.getElementById('id_password');
+    const toggleButton = document.getElementById('togglePassword');
+
+    toggleButton.addEventListener('click', function () {
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleButton.textContent = 'Hide';
+        } else {
+            passwordInput.type = 'password';
+            toggleButton.textContent = 'Show';
+        }
+    });
+</script>
+
+</body>
+</html>
